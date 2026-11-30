@@ -1,4 +1,5 @@
 using CostCalculator.Api.ExceptionHandling;
+using CostCalculator.Api.Middlewares;
 using CostCalculator.Application;
 using CostCalculator.Infrastructure;
 using Scalar.AspNetCore;
@@ -14,6 +15,9 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseMiddleware<GlobalExceptionMiddleware>();
+app.UseMiddleware<RequestsTimerMiddleware>();
 
 app.UseExceptionHandler();
 
